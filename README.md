@@ -34,7 +34,7 @@ daily serve
 | ---     | ---                 | ---       |
 | Name    | Report file name    | O         |
 | Date    | Report Written Date | X         |
-| Abstruct| Abstruct            | X         |
+| Abstract | Report preview     | O         |
 
 ### config
 *no test code*
@@ -65,9 +65,11 @@ assetsDir = "path to assets directory"
 ```
 
 ### list
-*Partly implemented*
-
-Show daily report file path list and part of contents.
+Show report paths, newest first, with a short preview after a tab.
+Both `list` and `serve` use the first non-empty line under `## abstract`.
+If the heading is absent, they use the first line of text instead.
+Previews are limited to 120 characters and come from the first 8 KiB of
+regular Markdown files. Empty abstracts leave just the file name or path.
 ```sh
 daily list
 ```
