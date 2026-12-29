@@ -59,6 +59,11 @@ func List(cmd *cobra.Command, args []string) {
 	files = sortByDate(files)
 
 	for _, file := range files {
-		fmt.Println(filepath.Join(config.ReportDir, file))
+		path := filepath.Join(config.ReportDir, file)
+		if abstract := reportAbstract(path); abstract != "" {
+			fmt.Fprintf(cmd.OutOrStdout(), "%s\t%s\n", path, abstract)
+		} else {
+			fmt.Fprintln(cmd.OutOrStdout(), path)
+		}
 	}
 }

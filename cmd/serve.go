@@ -30,8 +30,9 @@ import (
 )
 
 type entry struct {
-	Name string
-	Body template.HTML
+	Name     string
+	Abstract string
+	Body     template.HTML
 }
 
 // serveCmd represents the serve command
@@ -75,7 +76,8 @@ func Serve(cmd *cobra.Command, args []string) {
 			var entries []entry
 			for _, file := range files {
 				entries = append(entries, entry{
-					Name: file,
+					Name:     file,
+					Abstract: reportAbstract(filepath.Join(config.ReportDir, file)),
 				})
 			}
 			w.Header().Set("content-type", "text/html")
